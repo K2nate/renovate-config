@@ -1,0 +1,38 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices",
+    ":semanticCommitTypeAll(chore)",
+    ":semanticCommitScopeDisabled"
+  ],
+
+  "dependencyDashboard": true,
+
+  "labels": ["dependencies"],
+  "branchPrefix": "renovate/",
+  "timezone": "Asia/Tokyo",
+
+  "minimumReleaseAge": "3 days",
+
+  "semanticCommits": "enabled",
+  "separateMultipleMajor": true,
+  "platformAutomerge": true,
+  "automerge": true,
+  "major": {
+    "automerge": false
+  },
+
+  "rebaseWhen": "conflicted",
+
+  "nix": {
+    "enabled": true
+  },
+
+  "lockFileMaintenance": { "enabled": true },
+
+  "postUpdateOptions": ["pnpmDedupe", "npmDedupe"],
+
+  "git-submodules": {
+    "enabled": true
+  }
+}
